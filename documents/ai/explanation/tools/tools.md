@@ -752,6 +752,47 @@ async-context-manager surface as `MCPHandler`. Extras: `get_server_count()`,
 `get_tool_count()`, `get_tools_by_server()` (dict server→tool names),
 `get_server_info()` (per-server debug list).
 
+#### Worked example: Floo (remote Streamable HTTP server)
+
+[Floo](https://getfloo.com/docs/guides/mcp) is a platform that runs agents'
+web apps in production: hosting, Postgres, sign-in for people and agents,
+scheduled jobs, file storage, secrets, and logs. Its MCP server is hosted
+and remote, so there is nothing to install or run locally. Connect to it
+with `StreamableHTTPClientParams` and pass your Floo API key as a Bearer
+header (the `FLOO_KEY` environment variable):
+
+```python
+import os
+
+from upsonic import Agent, Task
+from upsonic.tools.mcp import MCPHandler, StreamableHTTPClientParams
+
+floo = MCPHandler(
+    server_params=StreamableHTTPClientParams(
+        url="https://api.getfloo.com/mcp",
+        headers={"Authorization": f"Bearer {os.environ['FLOO_KEY']}"},
+    ),
+    tool_name_prefix="floo",
+)
+
+agent = Agent(model="openai/gpt-4o", tools=[floo])
+
+task = Task(
+    description=(
+        "List my Floo organizations and apps. If I have no app yet, "
+        "create one called 'hello-floo' and plan a deploy for it."
+    )
+)
+print(agent.do(task))
+```
+
+The handler discovers Floo's tools at registration time (including
+`list_orgs`, `list_apps`, `create_app`, `plan_deploy`, `list_deploys`,
+`get_logs`, and `set_env_var`, plus sandbox tools) and surfaces each one
+as an `MCPTool` prefixed with `floo_`. The same snippet lives in
+`tests/doc_examples/tools/floo_mcp_1.py`. Floo also accepts OAuth instead
+of an API key; see https://getfloo.com/docs/guides/mcp for details.
+
 ### 4.2 `builtin_tools.py` — provider-side native tools
 
 These are **declarative descriptions** of tools the model provider runs
