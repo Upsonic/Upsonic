@@ -48,8 +48,8 @@ sees the change immediately.
 > at construction to point the run at a fork while iterating.
 
 The companion contributor guide
-[`docs/new_prebuilt_agent_adding.md`](../../new_prebuilt_agent_adding.md)
-(referenced from `CLAUDE.md` as `Docs/ai/new_prebuilt_agent_adding.md`) is
+[adding a prebuilt autonomous agent](../../guides/new_prebuilt_agent_adding.md)
+(referenced from `CLAUDE.md` as `documents/ai/guides/new_prebuilt_agent_adding.md`) is
 the canonical step-by-step for shipping a new prebuilt — Section 8 of this
 document summarizes the rules.
 
@@ -708,8 +708,8 @@ introduced in commit `eec836c1`) works on prebuilts unchanged.
 ## 8. How to add a new prebuilt
 
 The full canonical guide is
-[`docs/new_prebuilt_agent_adding.md`](../../new_prebuilt_agent_adding.md)
-(referenced by `CLAUDE.md` as `Docs/ai/new_prebuilt_agent_adding.md`).
+[adding a prebuilt autonomous agent](../../guides/new_prebuilt_agent_adding.md)
+(referenced by `CLAUDE.md` as `documents/ai/guides/new_prebuilt_agent_adding.md`).
 Quick summary:
 
 ### 8.1 File layout

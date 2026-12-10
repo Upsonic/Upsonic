@@ -5,7 +5,7 @@ agent inside Upsonic. A *prebuilt* is a ready-to-run agent that bundles its
 own system prompt, first-message template, and skills as files under
 `src/upsonic/prebuilt/<your_agent>/template/`, and exposes a small Python
 class that wires those files to
-[`PrebuiltAutonomousAgentBase`](../../src/upsonic/prebuilt/prebuilt_agent_base.py).
+[`PrebuiltAutonomousAgentBase`](../../../src/upsonic/prebuilt/prebuilt_agent_base.py).
 
 If you only want to *use* an existing prebuilt, see the README — this
 document is for contributors adding new ones.
@@ -164,7 +164,7 @@ def new_task(self, name: str, *, source: str, target: str) -> "YourTask":
 ```
 
 Use the
-[`Experiment`](../../src/upsonic/prebuilt/applied_scientist/agent.py) object
+[`Experiment`](../../../src/upsonic/prebuilt/applied_scientist/agent.py) object
 in `applied_scientist` as a reference if your agent needs:
 
 - Foreground vs. background runs (`run()` vs. `run_in_background()`).
