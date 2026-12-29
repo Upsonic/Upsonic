@@ -1,3 +1,4 @@
+import asyncio
 import unittest
 import tempfile
 import os
@@ -78,6 +79,20 @@ class TestCSVLoaderSimple(unittest.TestCase):
         self.assertTrue(all(isinstance(doc, Document) for doc in documents))
         self.assertTrue(all(hasattr(doc, 'document_id') for doc in documents))
         self.assertTrue(all(doc.content.strip() for doc in documents))
+
+    def test_aload_preserves_newlines_in_quoted_fields(self) -> None:
+        path = Path(self.temp_dir) / "notes.csv"
+        for newline in ("\n", "\r\n", "\r"):
+            for has_header in (True, False):
+                with self.subTest(newline=newline, has_header=has_header):
+                    header = f"note{newline}" if has_header else ""
+                    path.write_bytes(f'{header}"first{newline}second"{newline}'.encode())
+                    config = CSVLoaderConfig(has_header=has_header)
+                    documents = asyncio.run(CSVLoader(config).aload(path))
+
+                    column = "note" if has_header else "column_0"
+                    self.assertEqual(len(documents), 1)
+                    self.assertEqual(documents[0].content, f"{column}: first{newline}second")
 
     def test_json_synthesis_mode(self):
         """Test JSON content synthesis mode."""

@@ -185,8 +185,7 @@ class CSVLoader(BaseLoader):
                 return []
 
             async with aiofiles.open(file_path, mode="r", encoding=self.config.encoding or "utf-8", newline="") as f:
-                content_str = await f.read()
-                file_lines = content_str.splitlines()
+                file_lines = await f.readlines()
 
                 if self.config.has_header:
                     reader = csv.DictReader(
