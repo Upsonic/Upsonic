@@ -97,6 +97,13 @@ class TestRequestUsageAdd:
         assert a.input_tokens == 10
         assert b.input_tokens == 20
 
+    def test_add_does_not_accumulate_details_on_the_left(self) -> None:
+        a = RequestUsage(details={"cached_tokens": 2})
+        b = RequestUsage(details={"cached_tokens": 3})
+
+        assert (a + b).details == {"cached_tokens": 5}
+        assert a.details == {"cached_tokens": 2}
+
 
 # ---------------------------------------------------------------------------
 # RequestUsage: to_dict / from_dict (token-only)
@@ -301,6 +308,30 @@ class TestTaskUsageIncr:
         usage.incr(other)
         assert usage.cache_write_tokens == 30
         assert usage.cache_read_tokens == 20
+
+
+# ---------------------------------------------------------------------------
+# TaskUsage: __add__
+# ---------------------------------------------------------------------------
+
+class TestTaskUsageAdd:
+
+    def test_add_preserves_empty_dicts_on_the_left(self) -> None:
+        a = TaskUsage(provider_metrics={}, additional_metrics={})
+        b = TaskUsage(
+            details={"cached_tokens": 3},
+            provider_metrics={"latency": 1.5},
+            additional_metrics={"retries": 1},
+        )
+
+        total = a + b
+
+        assert total.details == b.details
+        assert total.provider_metrics == b.provider_metrics
+        assert total.additional_metrics == b.additional_metrics
+        assert a.details == {}
+        assert a.provider_metrics == {}
+        assert a.additional_metrics == {}
 
 
 # ---------------------------------------------------------------------------
