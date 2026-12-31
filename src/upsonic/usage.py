@@ -135,6 +135,7 @@ class RequestUsage(UsageBase):
         **WARNING:** this CANNOT be used to sum multiple requests without breaking some pricing calculations.
         """
         new_usage = copy(self)
+        new_usage.details = self.details.copy() if self.details else {}
         new_usage.incr(other)
         return new_usage
 
@@ -399,11 +400,10 @@ class TaskUsage(UsageBase):
     def __add__(self, other: "TaskUsage | RequestUsage") -> "TaskUsage":
         """Add two usages together."""
         new_usage = copy(self)
-        if self.details:
-            new_usage.details = self.details.copy()
-        if self.provider_metrics:
+        new_usage.details = self.details.copy() if self.details else {}
+        if self.provider_metrics is not None:
             new_usage.provider_metrics = self.provider_metrics.copy()
-        if self.additional_metrics:
+        if self.additional_metrics is not None:
             new_usage.additional_metrics = self.additional_metrics.copy()
         new_usage.incr(other)
         return new_usage
